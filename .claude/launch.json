@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "skilltree",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["build.py", "serve"],
+      "port": 8080
+    }
+  ]
+}

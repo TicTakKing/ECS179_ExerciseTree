@@ -1,0 +1,9 @@
+{
+  "title": "ECS179 Skill Tree",
+  "levels": [
+    { "name": "Locked",    "color": "#4a5064", "description": "Not enough evidence yet to verify this competency." },
+    { "name": "Unlocked",  "color": "#4cc38a", "description": "You can complete a guided application and explain its basic operation." },
+    { "name": "Developed", "color": "#4c9be8", "description": "You can apply the competency to a changed problem and diagnose ordinary difficulties." },
+    { "name": "Mastered",  "color": "#c084fc", "description": "You can apply the competency independently, evaluate the result, and justify your decisions." }
+  ]
+}

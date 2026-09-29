@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    "content/nodes/code-standards-and-review.md",
+    "content/nodes/debugging-and-testing.md",
+    "content/nodes/design-context.md",
+    "content/nodes/design-patterns.md",
+    "content/nodes/design.md",
+    "content/nodes/engine-usage.md",
+    "content/nodes/evaluation-and-iteration.md",
+    "content/nodes/game-design-reasoning.md",
+    "content/nodes/game-systems.md",
+    "content/nodes/gameplay-programmer.md",
+    "content/nodes/interaction-design.md",
+    "content/nodes/interaction-loops.md",
+    "content/nodes/procedural-content-generation.md",
+    "content/nodes/software-engineering.md",
+    "content/nodes/specializations.md",
+    "content/nodes/system-interrelations.md",
+    "content/nodes/technical-art.md",
+    "content/nodes/user-experience.md",
+    "content/nodes/versioning-and-team-development.md"
+  ],
+  "exercises": [
+    "content/exercises/exercise-1-command-pattern.md",
+    "content/exercises/exercise-2-camera-control.md"
+  ]
+}
