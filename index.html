@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-title>Skill Tree</a>
+    <nav class="tabs">
+      <a href="index.html" class="active" aria-current="page">Roadmap</a>
+      <a href="exercises.html">Exercises</a>
+    </nav>
+  </header>
+
+  <main class="roadmap">
+    <div class="canvas" id="canvas">
+      <div class="world" id="world"><svg class="edges" id="edges"></svg></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="zoom-controls">
+      <button data-zoom="in" aria-label="Zoom in">+</button>
+      <button data-zoom="out" aria-label="Zoom out">−</button>
+      <button data-zoom="fit" aria-label="Fit to screen">Fit</button>
+    </div>
+    <aside class="drawer" id="drawer" hidden></aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/roadmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercises</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-title>Skill Tree</a>
+    <nav class="tabs">
+      <a href="index.html">Roadmap</a>
+      <a href="exercises.html" class="active" aria-current="page">Exercises</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="list-head">
+      <h1>Exercises</h1>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search exercises" aria-label="Search exercises">
+      <select id="f-node" aria-label="Skill"><option value="">All skills</option></select>
+      <select id="f-level" aria-label="Level"><option value="">All levels</option></select>
+      <select id="f-status" aria-label="Status">
+        <option value="">All statuses</option>
+        <option value="todo">To do</option>
+        <option value="done">Done</option>
+      </select>
+    </div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="col-status">Status</th>
+          <th>Title</th>
+          <th class="col-skills">Skills</th>
+          <th class="col-level">Level</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/exercises.js"></script>
+</body>
+</html>
