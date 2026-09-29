@@ -1,7 +1,6 @@
 ---
 title: Debugging and Testing
-parent: software-engineering
-order: 3
+parent: design-patterns
 badge: Gateway
 concepts: [Logging, Exposure, Unit tests]
 ---

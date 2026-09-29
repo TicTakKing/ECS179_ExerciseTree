@@ -3,11 +3,11 @@
 # Files starting with "_" are ignored. Only `title` and `parent` are needed.
 title: My New Skill
 
-# id of the parent node. Leave out for a root node.
-# A list ([a, b]) places the node under `a` and draws a dashed edge from `b`.
-parent: software-engineering
+# id of the node directly above this one. Leave out for a root node.
+# A list ([a, b]) joins the node below both parents, with a line from each.
+parent: engine-usage
 
-# Position among its siblings, lowest first. Optional.
+# Left-to-right position among nodes with the same parent, lowest first. Optional.
 order: 10
 
 # skill (default), group, root, or specialization. Groups and roots have no level.
@@ -16,9 +16,6 @@ type: skill
 
 # Small label shown on the node. Optional.
 badge: Gateway
-
-# Set to column to stack this node's children vertically instead of in a row.
-layout: column
 
 # Shown as chips in the side panel. Optional.
 concepts: [Concept A, Concept B]
