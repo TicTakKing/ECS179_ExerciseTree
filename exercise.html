@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app page-exercise">
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-title>Skill Tree</a>
+    <nav class="tabs">
+      <a href="index.html">Roadmap</a>
+      <a href="exercises.html" class="active">Exercises</a>
+    </nav>
+  </header>
+
+  <main class="problem">
+    <div class="problem__bar">
+      <a class="btn" href="exercises.html">← All exercises</a>
+      <a class="btn" id="prev">‹ Prev</a>
+      <a class="btn" id="next">Next ›</a>
+      <span class="spacer"></span>
+      <button class="btn" id="done">Mark complete</button>
+    </div>
+    <section class="pane" id="desc"></section>
+    <section class="pane pane--notes">
+      <label for="notes">Notes</label>
+      <textarea id="notes" placeholder="Scratch space: plans, findings, a draft competency claim…"></textarea>
+      <p class="muted">Saved in this browser only.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/exercise.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local Claude Code settings (launch.json is shared and stays tracked)
+.claude/settings.local.json
+
+# Note: content/manifest.json is generated but stays tracked, since static hosts need it.
