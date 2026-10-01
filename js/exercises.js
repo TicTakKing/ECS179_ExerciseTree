@@ -5,18 +5,17 @@ Content.load()
     const { el, progress } = Content;
     const $ = (id) => document.getElementById(id);
     const filters = { q: "", node: Content.param("node") || "", level: "", status: "" };
-    const subtree = (n) => [n, ...n.children.flatMap(subtree)];
 
-    // Skill filter: every node with exercises somewhere beneath it, indented by depth.
-    (function addOptions(nodes, depth) {
+    // Skill filter: nodes that have exercises, in tree order (depth-first from the roots).
+    const seen = new Set();
+    (function addOptions(nodes) {
       for (const n of nodes) {
-        const hasExercises = subtree(n).some((d) => d.exercises.length);
-        if (n.type !== "root" && (hasExercises || n.id === filters.node)) {
-          $("f-node").append(new Option("  ".repeat(depth) + n.title, n.id));
-        }
-        addOptions(n.children, depth + 1);
+        if (seen.has(n)) continue;
+        seen.add(n);
+        if (n.exercises.length || n.id === filters.node) $("f-node").append(new Option(n.title, n.id));
+        addOptions(n.children);
       }
-    })(site.roots, 0);
+    })(site.roots);
 
     const usedLevels = new Set(site.exercises.map((e) => e.level));
     for (const lvl of site.config.levels) {
@@ -33,12 +32,10 @@ Content.load()
 
     function render() {
       const q = filters.q.trim().toLowerCase();
-      const node = site.nodeById.get(filters.node);
-      const inNode = node && new Set(subtree(node).map((n) => n.id));
       const rows = site.exercises.filter(
         (e) =>
           (!q || e.title.toLowerCase().includes(q)) &&
-          (!inNode || e.nodes.some((id) => inNode.has(id))) &&
+          (!filters.node || e.nodes.includes(filters.node)) &&
           (!filters.level || e.level === filters.level) &&
           (!filters.status || (filters.status === "done") === progress.isDone(e.id))
       );

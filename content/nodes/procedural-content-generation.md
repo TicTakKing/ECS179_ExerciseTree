@@ -1,7 +1,6 @@
 ---
 title: Procedural Content Generation
-parent: specializations
-order: 2
+parent: technical-art
 type: specialization
 ---
 A specialization that adds depth to your profile when backed by substantial evidence.

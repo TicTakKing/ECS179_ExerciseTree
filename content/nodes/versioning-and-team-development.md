@@ -1,7 +1,6 @@
 ---
 title: Versioning and Team Development
-parent: software-engineering
-order: 5
+parent: code-standards-and-review
 badge: Gateway
 concepts: [Git, Communication, Agile methodology]
 ---

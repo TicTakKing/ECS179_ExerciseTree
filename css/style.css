@@ -131,7 +131,6 @@ a.chip:hover { border-color: var(--accent); }
 .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .edges { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .edges path { fill: none; stroke: var(--edge); stroke-width: 2; }
-.edges path.extra { stroke-dasharray: 6 5; }
 
 .node {
   position: absolute;

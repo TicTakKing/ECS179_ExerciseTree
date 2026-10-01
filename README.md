@@ -36,23 +36,23 @@ Create `content/nodes/<id>.md`:
 ```markdown
 ---
 title: Replay Systems
-parent: design-patterns
-order: 5
+parent: [design-patterns, debugging-and-testing]
 concepts: [Command queues, Determinism]
 ---
 Markdown description shown in the side panel.
 ```
 
-The layout is automatic: a node sits under its `parent`, and siblings are sorted by `order`.
+`parent` is the node directly above this one. List several parents to make the node a join: it sits one row below the lowest parent, with a line from each.
+
+The layout is automatic. Rows come from the parent links, and nodes are spaced so they never overlap. Children are centred under their parents, and a join sits between its parents. A line that skips rows gets its own lane, so nodes move aside for it.
 
 | Field | Required | Meaning |
 |---|---|---|
 | `title` | yes | Display name |
-| `parent` | yes, except for the root | Parent node id. A list `[a, b]` places the node under `a` and draws a dashed edge from `b` |
-| `order` | no | Position among siblings, lowest first |
+| `parent` | yes, except for the root | Id of the node above. A list `[a, b]` joins the node below all of them |
+| `order` | no | Left-to-right position among nodes with the same parent, lowest first |
 | `type` | no | `skill` (default), `group`, `root`, or `specialization`. Groups and roots have no level. Any other value becomes the CSS class `node--<type>` |
 | `badge` | no | Small label on the node, e.g. `Gateway` |
-| `layout` | no | `column` stacks this node's children vertically instead of in a row |
 | `concepts` | no | List shown as chips in the side panel |
 
 ### Add an exercise
@@ -97,7 +97,7 @@ The `.nojekyll` file stops GitHub Pages from turning the `.md` files into HTML.
 | File | Role |
 |---|---|
 | `js/content.js` | Loads config, manifest, and `.md` files; parses frontmatter; stores progress |
-| `js/roadmap.js` | Tree layout, pan/zoom canvas, side panel |
+| `js/roadmap.js` | Layered tree layout (supports several parents), pan/zoom canvas, side panel |
 | `js/exercises.js` | Exercise list and filters |
 | `js/exercise.js` | Single exercise page |
 | `css/style.css` | All styles |

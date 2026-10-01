@@ -83,8 +83,7 @@ const Content = (() => {
     }
     for (const n of nodes) {
       n.parents = toList(n.parent).filter((p) => nodeById.has(p) || warn(`${n.path}: unknown parent "${p}"`));
-      // A node is laid out under its first parent; any other parents just get an extra edge.
-      if (n.parents.length) nodeById.get(n.parents[0]).children.push(n);
+      n.parents.forEach((p) => nodeById.get(p).children.push(n));
     }
     for (const e of exercises) {
       e.nodes = toList(e.nodes).filter((id) => nodeById.has(id) || warn(`${e.path}: unknown node "${id}"`));

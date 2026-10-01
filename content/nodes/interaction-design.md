@@ -1,7 +1,6 @@
 ---
 title: Interaction Design
 parent: user-experience
-order: 1
 badge: Gateway
 concepts: [Juice, Graphic design]
 ---
