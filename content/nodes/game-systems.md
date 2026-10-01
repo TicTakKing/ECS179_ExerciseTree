@@ -1,7 +1,6 @@
 ---
 title: Game Systems
 parent: design
-order: 1
 badge: Gateway
 concepts: [Game systems]
 ---

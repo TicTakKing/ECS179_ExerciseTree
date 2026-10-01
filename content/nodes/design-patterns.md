@@ -1,7 +1,6 @@
 ---
 title: Design Patterns
-parent: software-engineering
-order: 2
+parent: engine-usage
 concepts: [Command, Publish-Subscribe, Observer, Factories]
 ---
 Implement, adapt, and evaluate recurring software structures used in games.

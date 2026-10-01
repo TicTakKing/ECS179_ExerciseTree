@@ -1,7 +1,6 @@
 ---
 title: Engine Usage
 parent: software-engineering
-order: 1
 badge: Gateway
 concepts: [Game engines, Libraries, Tools, Wizards]
 ---
