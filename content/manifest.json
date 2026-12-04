@@ -20,8 +20,5 @@
     "content/nodes/user-experience.md",
     "content/nodes/versioning-and-team-development.md"
   ],
-  "exercises": [
-    "content/exercises/exercise-1-command-pattern.md",
-    "content/exercises/exercise-2-camera-control.md"
-  ]
+  "claims": []
 }

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 MANIFEST = CONTENT / "manifest.json"
-KINDS = ("nodes", "exercises")
+KINDS = ("nodes", "claims")
 
 
 def build():
@@ -55,7 +55,7 @@ class DevHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     m = build()
-    print(f"manifest: {len(m['nodes'])} nodes, {len(m['exercises'])} exercises")
+    print(f"manifest: {len(m['nodes'])} nodes, {len(m['claims'])} claims")
     if sys.argv[1:2] == ["serve"]:
         port = int(sys.argv[2]) if len(sys.argv) > 2 else 8080
         print(f"serving on http://localhost:{port}")

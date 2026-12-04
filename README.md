@@ -1,11 +1,9 @@
 # ECS179 Skill Tree
 
-A static roadmap of the ECS179 competency skill tree, with an exercise list. Plain HTML/CSS/JS and no framework. The site content is a folder of Markdown files.
+A planner for the ECS179 competency profile. Start from your class sheet, write the claims you could make, put them into each activity's claim slots, and see the profile grade and course grade that would result. Plain HTML/CSS/JS and no framework.
 
-- **Roadmap** (`index.html`): the tree on a pan/zoom canvas. Drag to pan; scroll or pinch to zoom. Click a node to see its description, linked exercises, and your level.
-- **Exercises** (`exercises.html`): every exercise in a filterable list. Each one opens on its own page (`exercise.html?id=<id>`).
-
-Progress (levels, completed exercises, notes) is saved in the viewer's browser.
+- **Roadmap** (`index.html`): the tree on a pan/zoom canvas, colored by your current levels, with a grade panel. Click a competency to set its level, see its claims or write a new one.
+- **Planner** (`claims.html`): the claim slots for each activity and every claim, least work first. Each claim opens on its own page (`claim.html?id=<id>`) with its notes, the criteria for its level and a draft box.
 
 ## Run locally
 
@@ -13,21 +11,92 @@ Progress (levels, completed exercises, notes) is saved in the viewer's browser.
 python build.py serve
 ```
 
-Then open http://localhost:8080. Opening `index.html` straight from disk won't work, because the pages fetch their content files.
+Then open http://localhost:8080. Opening `index.html` straight from disk won't work, because the pages fetch their content files. The pages load Markdown libraries from a CDN, so they need a network connection to format claim notes.
 
-## Adding content
+## Using the planner
 
-Everything the site shows comes from `content/`:
+1. **Import sheet.** Pick the competency sheet CSV and enter your Hacker Alias or Student Chosen ID. This sets your levels, submitted claims, exercise progress and Set Bonus. The file is read in the browser; only your row and class totals are saved. You can skip this and set levels by hand on the roadmap.
+2. **Write claims.** Use *New claim*, an empty slot's *+ Add claim*, or *+ New claim for this competency* on the roadmap.
+3. **Plan.** Give a claim an assumed result: *Verified*, *Verified lower* (one level below) or *Unverified* (uses a slot, changes nothing). Untick activities you can no longer submit to.
+4. **Course grade.** Enter your expected final game and professional practice percentages.
+
+### Your data
+
+Your sheet import, claims, plan and drafts are kept in this browser only. **Export plan** saves all of it to a `.local.json` file (ignored by git), and **Import plan** loads it again: claims are merged by id, and everything else in the file replaces yours after you confirm. Export now and then, since clearing site data erases it.
+
+A claim written in the browser can be saved with **Download .md** and put in `content/claims/` to ship it with the site. While your browser copy exists, it is shown instead of the file.
+
+## How the grade is worked out
+
+From the course README. Higher levels count toward lower ones. These rules matched all 112 graded rows of the class sheet, and every import re-checks them.
+
+| Profile grade | Minimum competency profile | Counts as |
+|---|---|---|
+| A | All 12 Developed or higher, at least 4 Mastered | 97 |
+| A- | 10 Developed or higher, 3 Mastered | 92 |
+| B+ | 9 Developed or higher, 2 Mastered | 88.5 |
+| B | 8 Developed or higher, 1 Mastered | 85.5 |
+| B- | 7 Developed or higher | 82 |
+| C+ | 5 Developed or higher | 78.5 |
+| C | 4 Developed or higher | 75.5 |
+| C- | 2 Developed or higher | 72 |
+| D+ | 1 Developed or higher | 68.5 |
+| D | 4 Unlocked or higher | 65.5 |
+| D- | 1 Unlocked or higher | 62 |
+| F | None | 30 |
+
+The **course grade** is the profile grade at the middle of its range (the last column) × 75%, plus the final game × 15% and professional practice × 10%.
+
+### Set Bonus
+
+Earned by meeting all three:
+
+- Exercise 1: 3 of 4 stages verified.
+- Exercise 2: 5 of 6 requirements verified, the adaptation included.
+- Exercise 3: 2 claims verified at Developed or Mastered.
+
+It raises these competencies to at least the level shown. Higher levels are kept.
+
+- **Developed:** Engine Usage, Design Patterns.
+- **Unlocked:** Debugging and Testing, Code Standards and Review, Versioning and Team Development, Game Systems, System Interrelations, Interaction Design, Interaction Loops, Evaluation and Iteration.
+
+The planner counts your imported stages and verified Exercise 3 claims plus your plan. Change a stage count on the Exercise 1 or 2 card to see what finishing more would do.
+
+## Content
 
 ```
 content/
-  config.json      site title and competency levels
+  config.json      levels, criteria, grade rules, Set Bonus, activities and sheet spellings
   nodes/           one .md file per tree node
-  exercises/       one .md file per exercise
+  claims/          optional claims that ship with the site
   manifest.json    generated by build.py; don't edit
 ```
 
 A file's name (minus `.md`) is its **id**. Subfolders are fine, but ids must be unique. Files starting with `_` are ignored, so each folder's `_template.md` is a starting point to copy.
+
+Claim limits, draft templates, the sheet's column names and its spellings are all in `config.json`, so a new quarter's changes shouldn't need code.
+
+### Claim files
+
+```markdown
+---
+title: "Engine Usage: cutscene tool"
+node: engine-usage
+source: ex1
+level: Mastered
+effort: small
+---
+## What this claim needs
+...
+```
+
+| Field | Meaning |
+|---|---|
+| `title` | Display name |
+| `node` | Id of the tree node the claim counts toward |
+| `source` | `ex1`, `ex2`, `ex3`, `project`, `wildcard` or `self` |
+| `level` | `Unlocked`, `Developed` or `Mastered` |
+| `effort` | `write-up`, `small` or `new` |
 
 ### Add a node
 
@@ -51,38 +120,13 @@ The layout is automatic. Rows come from the parent links, and nodes are spaced s
 | `title` | yes | Display name |
 | `parent` | yes, except for the root | Id of the node above. A list `[a, b]` joins the node below all of them |
 | `order` | no | Left-to-right position among nodes with the same parent, lowest first |
-| `type` | no | `skill` (default), `group`, `root`, or `specialization`. Groups and roots have no level. Any other value becomes the CSS class `node--<type>` |
+| `type` | no | `skill` (default), `group`, `root`, or `specialization`. Only skills count toward the grade. Groups and roots have no level. Any other value becomes the CSS class `node--<type>` and doesn't count |
 | `badge` | no | Small label on the node, e.g. `Gateway` |
 | `concepts` | no | List shown as chips in the side panel |
 
-### Add an exercise
-
-Create `content/exercises/<id>.md`. The body is the exercise page.
-
-```markdown
----
-title: "Exercise 3: Observer Pattern"
-nodes: [design-patterns, game-systems]
-level: Unlocked
-order: 3
----
-## Overview
-...
-```
-
-| Field | Required | Meaning |
-|---|---|---|
-| `title` | yes | Display name |
-| `nodes` | yes | Ids of the tree nodes this exercise counts toward. It appears in each node's panel and progress bar |
-| `level` | no | Targeted level; must match a name in `config.json` |
-| `order` | no | Position in the list, lowest first |
-| `link` | no | External URL, e.g. the assignment repo |
+A node gets a level from the sheet when its id matches a column name, lowercased with hyphens.
 
 **Frontmatter syntax:** use `key: value`, inline lists `[a, b]`, or `- item` lines under `key:`. Quote values that contain `: `. Don't put commas inside inline list items.
-
-### Site settings
-
-`content/config.json` sets the site title and the levels. Each level has a name, a color, and a description. The first level is the default for every node.
 
 ## Deploy
 
@@ -90,15 +134,17 @@ order: 3
 2. Commit the result.
 3. Host the folder on any static host, such as GitHub Pages.
 
-The `.nojekyll` file stops GitHub Pages from turning the `.md` files into HTML.
+The `.nojekyll` file stops GitHub Pages from turning the `.md` files into HTML. Never commit the class sheet or a plan export.
 
 ## Code
 
 | File | Role |
 |---|---|
-| `js/content.js` | Loads config, manifest, and `.md` files; parses frontmatter; stores progress |
+| `js/content.js` | Loads content; stores your data; levels, grades, Set Bonus and projections |
+| `js/sheet.js` | Reads the competency sheet CSV |
+| `js/ui.js` | Grade panel, claim form, sheet import, plan export/import |
 | `js/roadmap.js` | Layered tree layout (supports several parents), pan/zoom canvas, side panel |
-| `js/exercises.js` | Exercise list and filters |
-| `js/exercise.js` | Single exercise page |
+| `js/claims.js` | Planner: claim slots, claim list and filters |
+| `js/claim.js` | Single claim page and draft |
 | `css/style.css` | All styles |
 | `build.py` | Manifest generator and local dev server |

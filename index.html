@@ -11,7 +11,7 @@
     <a class="brand" href="index.html" data-site-title>Skill Tree</a>
     <nav class="tabs">
       <a href="index.html" class="active" aria-current="page">Roadmap</a>
-      <a href="exercises.html">Exercises</a>
+      <a href="claims.html">Planner</a>
     </nav>
   </header>
 
@@ -20,6 +20,7 @@
       <div class="world" id="world"><svg class="edges" id="edges"></svg></div>
     </div>
     <div class="legend" id="legend"></div>
+    <div class="grade-panel" id="grade"></div>
     <div class="zoom-controls">
       <button data-zoom="in" aria-label="Zoom in">+</button>
       <button data-zoom="out" aria-label="Zoom out">−</button>
@@ -29,7 +30,10 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/roadmap.js"></script>
 </body>
 </html>

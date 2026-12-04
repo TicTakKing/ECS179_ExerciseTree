@@ -13,3 +13,8 @@ desktop.ini
 .claude/settings.local.json
 
 # Note: content/manifest.json is generated but stays tracked, since static hosts need it.
+
+# Your grade data and the class sheet stay on this machine.
+content/profile.json
+*.csv
+*.local.json
