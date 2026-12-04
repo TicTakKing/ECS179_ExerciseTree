@@ -1,9 +1,166 @@
 {
   "title": "ECS179 Skill Tree",
   "levels": [
-    { "name": "Locked",    "color": "#4a5064", "description": "Not enough evidence yet to verify this competency." },
-    { "name": "Unlocked",  "color": "#4cc38a", "description": "You can complete a guided application and explain its basic operation." },
-    { "name": "Developed", "color": "#4c9be8", "description": "You can apply the competency to a changed problem and diagnose ordinary difficulties." },
-    { "name": "Mastered",  "color": "#c084fc", "description": "You can apply the competency independently, evaluate the result, and justify your decisions." }
-  ]
+    { "name": "Not assessed", "color": "#4a5064", "description": "Not enough evidence yet to verify this competency." },
+    { "name": "Unlocked",     "color": "#4cc38a", "description": "You can complete a guided application and explain its basic operation." },
+    { "name": "Developed",    "color": "#4c9be8", "description": "You can apply the competency to a changed problem and diagnose ordinary difficulties." },
+    { "name": "Mastered",     "color": "#c084fc", "description": "You can apply the competency independently, evaluate the result, and justify your decisions." }
+  ],
+  "criteria": {
+    "Unlocked": [
+      "Complete a guided application",
+      "Explain its basic operation"
+    ],
+    "Developed": [
+      "Make a meaningful implementation or design decision",
+      "Go beyond the supplied example or required minimum",
+      "Verify that the result works",
+      "Deal with at least one nontrivial case",
+      "Explain why you chose your approach"
+    ],
+    "Mastered": [
+      "Identify a real problem or limitation yourself",
+      "Design and implement your own solution",
+      "Consider alternatives when there is a meaningful design choice",
+      "Test normal and failure cases",
+      "Explain the tradeoffs of your approach"
+    ]
+  },
+  "gradeNote": "Profile grade rules from the course README (Fall 2026).",
+  "grades": [
+    { "grade": "A",  "developed": 12, "mastered": 4 },
+    { "grade": "A-", "developed": 10, "mastered": 3 },
+    { "grade": "B+", "developed": 9,  "mastered": 2 },
+    { "grade": "B",  "developed": 8,  "mastered": 1 },
+    { "grade": "B-", "developed": 7 },
+    { "grade": "C+", "developed": 5 },
+    { "grade": "C",  "developed": 4 },
+    { "grade": "C-", "developed": 2 },
+    { "grade": "D+", "developed": 1 },
+    { "grade": "D",  "unlocked": 4 },
+    { "grade": "D-", "unlocked": 1 },
+    { "grade": "F" }
+  ],
+  "scale": [
+    { "grade": "A",  "min": 94 },
+    { "grade": "A-", "min": 90 },
+    { "grade": "B+", "min": 87 },
+    { "grade": "B",  "min": 84 },
+    { "grade": "B-", "min": 80 },
+    { "grade": "C+", "min": 77 },
+    { "grade": "C",  "min": 74 },
+    { "grade": "C-", "min": 70 },
+    { "grade": "D+", "min": 67 },
+    { "grade": "D",  "min": 64 },
+    { "grade": "D-", "min": 60 },
+    { "grade": "F",  "min": 0 }
+  ],
+  "weights": { "profile": 75, "game": 15, "practice": 10 },
+  "setBonus": {
+    "requirements": [
+      { "source": "ex1", "kind": "stages", "need": 3, "of": 4, "unit": "stages" },
+      { "source": "ex2", "kind": "stages", "need": 5, "of": 6, "unit": "requirements" },
+      { "source": "ex3", "kind": "claims", "need": 2, "minLevel": "Developed" }
+    ],
+    "awards": {
+      "Developed": ["engine-usage", "design-patterns"],
+      "Unlocked": [
+        "debugging-and-testing",
+        "code-standards-and-review",
+        "versioning-and-team-development",
+        "game-systems",
+        "system-interrelations",
+        "interaction-design",
+        "interaction-loops",
+        "evaluation-and-iteration"
+      ]
+    }
+  },
+  "efforts": [
+    { "id": "write-up", "name": "Write-up only" },
+    { "id": "small",    "name": "Small addition" },
+    { "id": "new",      "name": "New work" }
+  ],
+  "sources": [
+    {
+      "id": "ex1",
+      "name": "Exercise 1: Command Pattern",
+      "short": "Exercise 1",
+      "limit": 3,
+      "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nExplanation:\n\nAssistance:\n"
+    },
+    {
+      "id": "ex2",
+      "name": "Exercise 2: Camera Control",
+      "short": "Exercise 2",
+      "limit": 3,
+      "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nExplanation:\n\nAssistance:\n"
+    },
+    {
+      "id": "ex3",
+      "name": "Exercise 3: Factory Pattern (Aegis)",
+      "short": "Exercise 3",
+      "limit": 4,
+      "note": "The class sheet has four Exercise 3 claim columns, but the course README says three claims per exercise. Check before relying on the fourth.",
+      "template": "### {competency}: {level}\n\n#### Implementation\n\n#### Reasoning\n\n#### Demonstration\n\n#### Results\n\n#### Assistance\n"
+    },
+    {
+      "id": "project",
+      "name": "Final project",
+      "short": "Project",
+      "limit": 4,
+      "coverDomains": true,
+      "note": "Claims should normally include one from each major domain and one specialization.",
+      "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nMy contribution:\n\nExplanation:\n\nAssistance:\n"
+    },
+    {
+      "id": "wildcard",
+      "name": "Other approved course work",
+      "short": "Wildcard",
+      "limit": 1,
+      "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nExplanation:\n\nAssistance:\n"
+    },
+    {
+      "id": "self",
+      "name": "Self-directed work",
+      "short": "Self-directed",
+      "limit": 3,
+      "note": "Check in with the instructional team before you begin.",
+      "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nExplanation:\n\nAssistance:\n"
+    }
+  ],
+  "sheet": {
+    "aliasColumn": "Hacker Alias",
+    "idColumn": "Student Chosen ID",
+    "gradeColumn": "Competency Profile Grade",
+    "setBonusColumn": "Set Bonus",
+    "setBonusAchieved": "Achieved",
+    "claimColumn": "^Ex (\\d+)\\b.*Claim",
+    "progressColumn": "^Exercise (\\d+) Progress$",
+    "levels": {
+      "": "Not assessed",
+      "locked": "Not assessed",
+      "not assessed": "Not assessed",
+      "pending / unverified": "Not assessed",
+      "unlocked": "Unlocked",
+      "developed": "Developed",
+      "mastered": "Mastered",
+      "mastery": "Mastered"
+    },
+    "statuses": {
+      "verfied": "verified",
+      "verified": "verified",
+      "verfied at lower level": "lower",
+      "verified at lower level": "lower",
+      "revision needed": "revision",
+      "instructor review": "review",
+      "unverfied": "unverified",
+      "unverified": "unverified",
+      "ungraded": "ungraded"
+    },
+    "aliases": {
+      "intearction-loops": "interaction-loops",
+      "code-standards": "code-standards-and-review"
+    }
+  }
 }

@@ -16,6 +16,7 @@ const canvas = document.getElementById("canvas");
 const world = document.getElementById("world");
 const edges = document.getElementById("edges");
 const drawer = document.getElementById("drawer");
+const gradePanel = document.getElementById("grade");
 const { el, progress } = Content;
 
 const view = { x: 0, y: 0, k: 1 };
@@ -34,6 +35,7 @@ Content.load()
     }
     drawEdges(bounds.routes);
     renderLegend();
+    refreshAll();
     fit();
     const start = site.nodeById.get(Content.param("node"));
     if (start) {
@@ -166,22 +168,37 @@ function renderNode(n) {
   b.dataset.id = n.id;
   b.append(el("span", "node__title", n.title));
   if (n.badge) b.append(el("span", "node__badge", n.badge));
-  if (n.exercises.length) b.append(el("span", "node__bar"));
   world.append(b);
   nodeEls.set(n.id, b);
-  refreshNode(n);
 }
 
-function refreshNode(n) {
+// Colour by your current level, and mark the level your plan would raise it to.
+function refreshNode(n, now, then) {
   const b = nodeEls.get(n.id);
-  if (!b) return;
-  if (Content.isAssessed(n)) b.style.setProperty("--level", Content.levelColor(progress.level(n.id)));
-  const bar = b.querySelector(".node__bar");
-  if (bar) {
-    const done = n.exercises.filter((e) => progress.isDone(e.id)).length;
-    bar.style.setProperty("--pct", (done / n.exercises.length) * 100 + "%");
-    bar.title = `${done}/${n.exercises.length} exercises done`;
+  if (!b || !Content.isAssessed(n)) return;
+  const level = now[n.id];
+  const target = Content.rank(then[n.id]) > Content.rank(level) ? then[n.id] : null;
+  b.style.setProperty("--level", Content.levelColor(level));
+  b.title = `${n.title}: ${level}`;
+  b.querySelector(".node__plan")?.remove();
+  b.classList.toggle("node--planned", !!target);
+  if (target) {
+    const mark = el("span", "node__plan", `Plan: ${target}`);
+    mark.style.setProperty("--plan", Content.levelColor(target));
+    b.append(mark);
   }
+}
+
+// Redraws everything that depends on your data. The layout itself never changes, and
+// rebuild() keeps the same node objects, so `selected` stays valid.
+function refreshAll() {
+  UI.keepFocus(() => {
+    const now = Content.current(site).levels;
+    const then = Content.project(site).levels;
+    site.nodes.forEach((n) => refreshNode(n, now, then));
+    gradePanel.replaceChildren(UI.gradeSummary(site, () => UI.importSheetDialog(site, refreshAll)));
+    renderDrawer();
+  });
 }
 
 // One path per parent -> child edge: an S-curve between rows, running straight down
@@ -218,6 +235,9 @@ function renderLegend() {
     item.append(dot, lvl.name);
     legend.append(item);
   }
+  const planned = el("span");
+  planned.append(el("i", "legend__plan"), "Planned");
+  legend.append(planned);
 }
 
 // ---- side drawer ----
@@ -249,51 +269,79 @@ function renderDrawer() {
     drawer.append(el("h3", null, "Concepts"), chips);
   }
 
-  if (Content.isAssessed(n) || n.exercises.length) {
-    const done = n.exercises.filter((e) => progress.isDone(e.id)).length;
-    drawer.append(el("h3", null, `Exercises · ${done}/${n.exercises.length}`));
-    if (n.exercises.length) {
-      const list = el("ul", "checklist");
-      n.exercises.forEach((e) => list.append(exerciseItem(e)));
-      const more = el("a", "more", "Open in exercise list →");
-      more.href = `exercises.html?node=${encodeURIComponent(n.id)}`;
-      drawer.append(list, more);
-    } else {
-      drawer.append(el("p", "muted", "No exercises linked yet."));
-    }
-  }
-
   if (Content.isAssessed(n)) {
-    const picker = el("div", "level-picker");
-    for (const lvl of site.config.levels) {
-      const b = el("button", progress.level(n.id) === lvl.name ? "active" : "", lvl.name);
-      b.style.setProperty("--level", lvl.color);
-      b.append(el("small", null, lvl.description));
-      b.onclick = () => {
-        progress.setLevel(n.id, lvl.name);
-        refreshNode(n);
-        renderDrawer();
-      };
-      picker.append(b);
+    drawer.append(el("h3", null, "Current level"), ...levelEditor(n));
+
+    const past = progress.baseline()?.submitted.filter((c) => c.node === n.id) || [];
+    if (past.length) {
+      const list = el("ul", "past");
+      for (const c of past) {
+        const source = site.sourceById.get(c.source)?.short || c.source;
+        list.append(el("li", null, `${source}: claimed ${c.level}, ${UI.STATUS_TEXT[c.status] || c.status}`));
+      }
+      drawer.append(el("h3", null, "Claims on your sheet"), list);
     }
-    drawer.append(el("h3", null, "My level"), picker);
+
+    const options = n.claims.filter((c) => progress.planned(c.id) || Content.useful(site, c));
+    drawer.append(el("h3", null, "Claims to plan"));
+    if (options.length) {
+      const list = el("ul", "checklist");
+      options.forEach((c) => list.append(claimItem(c)));
+      drawer.append(list);
+    } else {
+      const why = n.claims.length ? "You already have the level these claims target." : "No claims written for this yet.";
+      drawer.append(el("p", "muted", why));
+    }
+    const add = UI.button("+ New claim for this competency", () => UI.claimForm(site, { node: n.id }, refreshAll), "btn drawer__add");
+    add.dataset.focus = `add:${n.id}`;
+    drawer.append(add);
+    if (n.claims.length) {
+      const more = el("a", "more", "Open in planner →");
+      more.href = `claims.html?node=${encodeURIComponent(n.id)}`;
+      drawer.append(el("br"), more);
+    }
   }
 }
 
-function exerciseItem(ex) {
-  const li = el("li");
-  const box = el("input");
-  box.type = "checkbox";
-  box.checked = progress.isDone(ex.id);
-  box.setAttribute("aria-label", `Mark "${ex.title}" done`);
-  box.onchange = () => {
-    progress.setDone(ex.id, box.checked);
-    ex.nodes.forEach((id) => refreshNode(site.nodeById.get(id)));
-    renderDrawer();
+// The level you plan from. Changing it overrides the imported sheet.
+function levelEditor(n) {
+  const level = Content.levelOf(site, n.id);
+  const select = el("select", "level-select");
+  for (const l of site.config.levels) select.append(new Option(l.name));
+  select.value = level;
+  select.dataset.focus = `level:${n.id}`;
+  select.setAttribute("aria-label", `Current level in ${n.title}`);
+  select.style.setProperty("--level", Content.levelColor(level));
+  select.onchange = () => {
+    progress.setLevel(n.id, select.value);
+    refreshAll();
   };
-  const link = el("a", null, ex.title);
-  link.href = `exercise.html?id=${encodeURIComponent(ex.id)}`;
-  li.append(box, link, Content.levelChip(ex.level));
+
+  const out = [select];
+  if (progress.edited(n.id)) {
+    const reset = UI.button("Reset", () => {
+      progress.setLevel(n.id, progress.baseline()?.levels[n.id] || site.config.levels[0].name);
+      refreshAll();
+    }, "btn btn--small");
+    out.push(el("span", "muted", " (edited) "), reset);
+  }
+  out.push(el("p", "muted", site.config.levels.find((l) => l.name === level).description));
+
+  const award = Object.entries(site.config.setBonus.awards).find(([, ids]) => ids.includes(n.id))?.[0];
+  if (award && Content.current(site).bonus.earned) out.push(el("p", "muted", `The Set Bonus keeps this at ${award} or higher.`));
+  if (!Content.isGraded(n)) out.push(el("p", "muted", "A specialization: it doesn't count toward the profile grade."));
+  return out;
+}
+
+function claimItem(claim) {
+  const li = el("li");
+  const text = el("div", "checklist__text");
+  const link = el("a", null, claim.title);
+  link.href = `claim.html?id=${encodeURIComponent(claim.id)}`;
+  const source = site.sourceById.get(claim.source);
+  const closed = progress.closed(claim.source) ? " (closed)" : "";
+  text.append(link, el("small", "muted", `${source.short}${closed} · ${Content.effortName(claim.effort)}`));
+  li.append(text, Content.levelChip(claim.level), UI.outcomeSelect(claim, refreshAll, `drawer:${claim.id}`));
   return li;
 }
 
@@ -317,8 +365,10 @@ function zoomAt(px, py, factor) {
 
 function fit() {
   const { width, height } = canvas.getBoundingClientRect();
-  view.k = Math.max(ZOOM_MIN, Math.min(1, (width - 80) / bounds.w, (height - 80) / bounds.h));
-  view.x = (width - bounds.w * view.k) / 2;
+  // On wide screens, keep the tree clear of the grade panel on the right.
+  const free = width > 800 ? width - gradePanel.offsetWidth - 24 : width;
+  view.k = Math.max(ZOOM_MIN, Math.min(1, (free - 48) / bounds.w, (height - 80) / bounds.h));
+  view.x = (free - bounds.w * view.k) / 2;
   view.y = Math.max(40, (height - bounds.h * view.k) / 2);
   apply();
 }
@@ -406,5 +456,5 @@ document.querySelector(".zoom-controls").addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") select(null);
+  if (e.key === "Escape" && !document.querySelector("dialog[open]")) select(null);
 });

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-title>Skill Tree</a>
+    <nav class="tabs">
+      <a href="index.html">Roadmap</a>
+      <a href="claims.html" class="active" aria-current="page">Planner</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="list-head">
+      <h1>Planner</h1>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn--primary" type="button" id="new">New claim</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="import-sheet">Import sheet</button>
+      <button class="btn" type="button" id="export">Export plan</button>
+      <button class="btn" type="button" id="import">Import plan</button>
+    </div>
+    <div class="summary">
+      <div id="summary"></div>
+      <div>
+        <div class="board-head">
+          <h2>Claim slots</h2>
+          <span class="chip" id="bonus"></span>
+        </div>
+        <div class="board" id="sources"></div>
+        <p class="muted">Untick an activity you can no longer submit to. A planned claim gets the outcome you choose for it.</p>
+      </div>
+    </div>
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search claims" aria-label="Search claims">
+      <select id="f-node" aria-label="Skill"><option value="">All skills</option></select>
+      <select id="f-source" aria-label="Activity"><option value="">All activities</option></select>
+      <select id="f-level" aria-label="Level"><option value="">All levels</option></select>
+      <select id="f-status" aria-label="Status">
+        <option value="">Planned or not</option>
+        <option value="planned">Planned</option>
+        <option value="unplanned">Not planned</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="col-status">Plan</th>
+            <th>Claim</th>
+            <th class="col-skills">Skill</th>
+            <th class="col-source">Activity</th>
+            <th class="col-level">Level</th>
+            <th class="col-effort">Work</th>
+            <th class="col-record">Class record</th>
+            <th class="col-actions"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/claims.js"></script>
+</body>
+</html>

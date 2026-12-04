@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app page-claim">
+  <header class="topbar">
+    <a class="brand" href="index.html" data-site-title>Skill Tree</a>
+    <nav class="tabs">
+      <a href="index.html">Roadmap</a>
+      <a href="claims.html" class="active">Planner</a>
+    </nav>
+  </header>
+
+  <main class="problem">
+    <div class="problem__bar">
+      <a class="btn" href="claims.html">← Planner</a>
+      <a class="btn" id="prev">‹ Prev</a>
+      <a class="btn" id="next">Next ›</a>
+      <span class="spacer"></span>
+      <button class="btn" type="button" id="edit" hidden>Edit</button>
+      <button class="btn" type="button" id="download" hidden>Download .md</button>
+      <button class="btn" type="button" id="delete" hidden>Delete</button>
+      <span class="plan-label">Plan</span>
+      <span id="plan"></span>
+    </div>
+    <section class="pane" id="desc"></section>
+    <section class="pane pane--notes">
+      <label for="draft">Your claim draft</label>
+      <textarea id="draft"></textarea>
+      <div class="draft-bar">
+        <button class="btn" id="copy">Copy</button>
+        <button class="btn" id="reset">Reset to template</button>
+        <p class="muted">Saved in this browser only.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/claim.js"></script>
+</body>
+</html>
