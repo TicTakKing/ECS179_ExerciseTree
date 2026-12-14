@@ -367,17 +367,11 @@ const UI = (() => {
 
     const head = el("div", "grade__head");
     head.title = site.config.gradeNote;
-    head.append(el("span", "grade__letter", now.grade));
+    head.append(el("span", changed ? "grade__letter grade__letter--now" : "grade__letter", now.grade));
     if (changed) head.append(el("span", "muted", "→"), el("span", "grade__letter grade__letter--plan", then.grade));
-    const caption = changed
-      ? `Profile grade: now → with your plan (${planned} claim(s))`
-      : "Current profile grade · plan claims to project";
-    box.append(head, el("div", "muted", caption));
+    box.append(head);
 
-    if (!baseline) {
-      box.append(el("p", "muted", "No sheet imported, so levels start at Not assessed."));
-      box.append(button("Import sheet", onImportSheet));
-    }
+    if (!baseline) box.append(button("Import sheet", onImportSheet));
 
     const change = (a, b) => (a === b ? String(a) : `${a} → ${b}`);
     const yesNo = (b) => (b ? "yes" : "no");
@@ -401,7 +395,7 @@ const UI = (() => {
       next.mastered && `${next.mastered} more Mastered`,
       next.unlocked && `${next.unlocked} more Unlocked or higher`,
     ].filter(Boolean);
-    box.append(el("p", "grade__next", next ? `${next.grade} needs ${needs.join(" and ")}.` : "This is the highest profile grade."));
+    box.append(el("p", "grade__next", next ? `${next.grade} needs ${needs.join(" and ")}.` : "Highest profile grade."));
 
     if (then.ifBonus) {
       const gains = [
@@ -409,8 +403,8 @@ const UI = (() => {
         then.ifBonus.unlocked > then.unlocked && `${then.ifBonus.unlocked - then.unlocked} Unlocked or higher`,
       ].filter(Boolean);
       if (gains.length) {
-        const raise = then.ifBonus.grade === then.grade ? "" : `, raising this to ${then.ifBonus.grade}`;
-        box.append(el("p", "muted", `The Set Bonus would add ${gains.join(" and ")}${raise}.`));
+        const raise = then.ifBonus.grade === then.grade ? "" : `, giving ${then.ifBonus.grade}`;
+        box.append(el("p", "muted", `Set Bonus adds ${gains.join(" and ")}${raise}.`));
       }
     }
 
