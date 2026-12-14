@@ -13,6 +13,12 @@ python build.py serve
 
 Then open http://localhost:8080. Opening `index.html` straight from disk won't work, because the pages fetch their content files. The pages load Markdown libraries from a CDN, so they need a network connection to format claim notes.
 
+## Theme and font
+
+The gear button in the top bar opens the settings panel, where you can pick a theme: Light (creme and forest), Dark, or Strawberry (pink and muted red). Until you choose, the site follows your system setting; the choice is kept in this browser. The colors for each theme are the variables at the top of `css/style.css`, including the four level colors (`--lvl-0` to `--lvl-3`).
+
+The font is [Fanwood Text](https://www.theleagueofmoveabletype.com/fanwood) by Barry Schwartz, used under the SIL Open Font License (`fonts/OFL.md`).
+
 ## Using the planner
 
 1. **Import sheet.** Pick the competency sheet CSV and enter your Hacker Alias or Student Chosen ID. This sets your levels, submitted claims, exercise progress and Set Bonus. The file is read in the browser; only your row and class totals are saved. You can skip this and set levels by hand on the roadmap.

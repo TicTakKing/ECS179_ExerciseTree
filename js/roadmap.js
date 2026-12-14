@@ -1,7 +1,7 @@
 // Roadmap page: lays the tree out from each node's `parent` and draws it on a pan/zoom canvas.
 
 const NODE_W = 200;
-const NODE_H = 64;
+const NODE_H = 72;
 const ROW_GAP = 56; // vertical gap between rows
 const COL_GAP = 24; // horizontal gap between nodes that share a parent
 const GROUP_GAP = 56; // horizontal gap between nodes that don't
@@ -231,7 +231,7 @@ function renderLegend() {
   for (const lvl of site.config.levels) {
     const item = el("span");
     const dot = el("i");
-    dot.style.setProperty("--level", lvl.color);
+    dot.style.setProperty("--level", Content.levelColor(lvl.name));
     item.append(dot, lvl.name);
     legend.append(item);
   }
@@ -328,8 +328,8 @@ function levelEditor(n) {
   out.push(el("p", "muted", site.config.levels.find((l) => l.name === level).description));
 
   const award = Object.entries(site.config.setBonus.awards).find(([, ids]) => ids.includes(n.id))?.[0];
-  if (award && Content.current(site).bonus.earned) out.push(el("p", "muted", `The Set Bonus keeps this at ${award} or higher.`));
-  if (!Content.isGraded(n)) out.push(el("p", "muted", "A specialization: it doesn't count toward the profile grade."));
+  if (award && Content.current(site).bonus.earned) out.push(el("p", "muted", `Set Bonus: at least ${award}.`));
+  if (!Content.isGraded(n)) out.push(el("p", "muted", "Specialization: not graded."));
   return out;
 }
 

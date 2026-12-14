@@ -74,6 +74,9 @@ const Content = (() => {
   const isPlain = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   const isId = (id) => /^[\w-]+(\.[\w-]+)*$/.test(id) && !["__proto__", "constructor", "prototype"].includes(id);
   const text = (v) => (typeof v === "string" ? v : undefined);
+  // Saved levels from before a level was renamed.
+  const RENAMED = { "Not assessed": "Locked" };
+  const levelText = (v) => (typeof v === "string" ? RENAMED[v] ?? v : undefined);
   const count = (v) => (Number.isInteger(v) && v >= 0 ? v : undefined);
 
   // Keeps the entries with a safe id and a value `fn` accepts.
@@ -91,7 +94,7 @@ const Content = (() => {
       imported: String(b.imported || ""),
       grade: b.grade ? String(b.grade) : null,
       setBonus: !!b.setBonus,
-      levels: pick(b.levels, text),
+      levels: pick(b.levels, levelText),
       progress: pick(b.progress, (v) => (Array.isArray(v) ? [Number(v[0]) || 0, Number(v[1]) || 0] : undefined)),
       submitted: (Array.isArray(b.submitted) ? b.submitted : [])
         .filter(isPlain)
@@ -104,7 +107,7 @@ const Content = (() => {
   // Used for both localStorage and imported files, so bad values never reach the pages.
   const cleaners = {
     baseline: cleanBaseline,
-    edits: (v) => pick(v, text),
+    edits: (v) => pick(v, levelText),
     stages: (v) => pick(v, count),
     claims: (v) =>
       pick(v, (c) =>
@@ -445,12 +448,9 @@ const Content = (() => {
     const out = [];
     for (const s of config.sources) {
       const u = sourceUsage(site, s.id);
-      if (progress.closed(s.id)) {
-        if (u.planned.length) out.push(`${s.short} is marked closed, so its planned claims aren't counted.`);
-        continue;
-      }
+      if (progress.closed(s.id)) continue;
       if (u.over) {
-        out.push(`${s.short} allows ${s.limit} claim(s): you have ${u.submitted.length} submitted and ${u.planned.length} planned. The projection counts all of them.`);
+        out.push(`${s.short} is over its limit: ${u.submitted.length + u.planned.length} of ${s.limit} claims.`);
       }
       if (s.coverDomains && u.planned.length) {
         const nodes = [...u.submitted.map((c) => site.nodeById.get(c.node)), ...u.planned.map((c) => site.nodeById.get(c.node))].filter(Boolean);
@@ -458,12 +458,12 @@ const Content = (() => {
         const domains = new Set(site.nodes.filter(isGraded).map((n) => domainOf(site, n)));
         const missing = [...domains].filter((d) => d && !covered.has(d)).map((d) => d.title);
         if (!nodes.some((n) => n.type === "specialization")) missing.push("a specialization");
-        if (missing.length) out.push(`${s.short} claims normally cover each domain and a specialization. Missing: ${missing.join(", ")}.`);
+        if (missing.length) out.push(`${s.short} is missing ${missing.join(", ")}.`);
       }
     }
     const targets = plannedClaims(site).map((c) => c.node);
     for (const id of new Set(targets.filter((t, i) => targets.indexOf(t) !== i))) {
-      out.push(`${site.nodeById.get(id).title} is planned more than once. Only the highest level counts.`);
+      out.push(`${site.nodeById.get(id).title} is planned more than once.`);
     }
     return out;
   }
@@ -478,7 +478,11 @@ const Content = (() => {
 
   const param = (name) => new URLSearchParams(location.search).get(name);
 
-  const levelColor = (name) => config.levels.find((l) => l.name === name)?.color || "var(--muted)";
+  // Level colors live in the stylesheet (--lvl-0, --lvl-1, ...) so they follow the theme.
+  const levelColor = (name) => {
+    const i = config.levels.findIndex((l) => l.name === name);
+    return i < 0 ? "var(--muted)" : `var(--lvl-${i}, var(--muted))`;
+  };
 
   function levelChip(name) {
     if (!name) return document.createTextNode("");

@@ -78,8 +78,8 @@ const Sheet = (() => {
       const levels = {};
       for (const [node, column] of competencies) {
         const level = levelName(row.get(column));
-        if (!level) warnings.add(`Unknown level "${row.get(column)}" in column "${column}" was read as Not assessed.`);
-        levels[node] = level || "Not assessed";
+        if (!level) warnings.add(`Unknown level "${row.get(column)}" in column "${column}" was read as ${spec.levels[""]}.`);
+        levels[node] = level || spec.levels[""];
       }
       return levels;
     }

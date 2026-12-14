@@ -1,10 +1,10 @@
 {
   "title": "ECS179 Skill Tree",
   "levels": [
-    { "name": "Not assessed", "color": "#4a5064", "description": "Not enough evidence yet to verify this competency." },
-    { "name": "Unlocked",     "color": "#4cc38a", "description": "You can complete a guided application and explain its basic operation." },
-    { "name": "Developed",    "color": "#4c9be8", "description": "You can apply the competency to a changed problem and diagnose ordinary difficulties." },
-    { "name": "Mastered",     "color": "#c084fc", "description": "You can apply the competency independently, evaluate the result, and justify your decisions." }
+    { "name": "Locked",       "description": "You do not yet have enough evidence to verify this competency." },
+    { "name": "Unlocked",     "description": "You can complete a guided application and explain its basic operation." },
+    { "name": "Developed",    "description": "You can apply the competency to a changed problem and diagnose ordinary difficulties." },
+    { "name": "Mastered",     "description": "You can apply the competency independently, evaluate the result, and justify your decisions." }
   ],
   "criteria": {
     "Unlocked": [
@@ -101,7 +101,7 @@
       "name": "Exercise 3: Factory Pattern (Aegis)",
       "short": "Exercise 3",
       "limit": 4,
-      "note": "The class sheet has four Exercise 3 claim columns, but the course README says three claims per exercise. Check before relying on the fourth.",
+      "note": "The sheet has four claim columns, the README says three.",
       "template": "### {competency}: {level}\n\n#### Implementation\n\n#### Reasoning\n\n#### Demonstration\n\n#### Results\n\n#### Assistance\n"
     },
     {
@@ -110,7 +110,6 @@
       "short": "Project",
       "limit": 4,
       "coverDomains": true,
-      "note": "Claims should normally include one from each major domain and one specialization.",
       "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nMy contribution:\n\nExplanation:\n\nAssistance:\n"
     },
     {
@@ -125,7 +124,6 @@
       "name": "Self-directed work",
       "short": "Self-directed",
       "limit": 3,
-      "note": "Check in with the instructional team before you begin.",
       "template": "Competency: {competency}\nLevel: {level}\nEvidence:\n\nExplanation:\n\nAssistance:\n"
     }
   ],
@@ -138,10 +136,10 @@
     "claimColumn": "^Ex (\\d+)\\b.*Claim",
     "progressColumn": "^Exercise (\\d+) Progress$",
     "levels": {
-      "": "Not assessed",
-      "locked": "Not assessed",
-      "not assessed": "Not assessed",
-      "pending / unverified": "Not assessed",
+      "": "Locked",
+      "locked": "Locked",
+      "not assessed": "Locked",
+      "pending / unverified": "Locked",
       "unlocked": "Unlocked",
       "developed": "Developed",
       "mastered": "Mastered",
