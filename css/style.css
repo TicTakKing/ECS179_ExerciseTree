@@ -39,6 +39,8 @@
   --lvl-1: #4cc38a;     /* Unlocked */
   --lvl-2: #4c9be8;     /* Developed */
   --lvl-3: #c084fc;     /* Mastered */
+  --tint: 0%;           /* how much of its level color a node is filled with */
+  --tint-hover: 0%;
 }
 
 :root[data-theme="light"] {
@@ -62,8 +64,10 @@
   --shadow: rgba(70, 50, 20, 0.22);
   --lvl-0: #9c9278;
   --lvl-1: #5c9a3c;
-  --lvl-2: #1f7a57;
-  --lvl-3: #d2690a;
+  --lvl-2: #2f7fd6;
+  --lvl-3: #a855f7;
+  --tint: 34%;
+  --tint-hover: 48%;
 }
 
 :root[data-theme="strawberry"] {
@@ -87,8 +91,10 @@
   --shadow: rgba(120, 30, 45, 0.2);
   --lvl-0: #a8949a;
   --lvl-1: #5a9a4a;
-  --lvl-2: #2f7f8f;
-  --lvl-3: #e07800;
+  --lvl-2: #2f7fd6;
+  --lvl-3: #a01830;
+  --tint: 34%;
+  --tint-hover: 48%;
 }
 
 * { box-sizing: border-box; }
@@ -263,7 +269,7 @@ a.chip:hover { border-color: var(--accent); }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--panel);
+  background: color-mix(in srgb, var(--level, var(--panel)) var(--tint), var(--panel));
   color: var(--text);
   border: 2px solid var(--level, var(--border));
   border-radius: 10px;
@@ -272,7 +278,7 @@ a.chip:hover { border-color: var(--accent); }
   font-weight: 600;
   cursor: pointer;
 }
-.node:hover { background: var(--panel-2); }
+.node:hover { background: color-mix(in srgb, var(--level, var(--panel-2)) var(--tint-hover), var(--panel-2)); }
 .node.selected { box-shadow: 0 0 0 3px var(--accent); }
 .node--root { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 1rem; }
 .node--root:hover { background: var(--accent-hover); }
